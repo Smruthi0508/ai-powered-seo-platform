@@ -2,20 +2,14 @@
 
 ### AI-Powered SEO Analysis & Optimization Platform
 
-\<p align="center">
-&#x20; \<strong>Analyze. Optimize. Rank.\</strong>
-\</p>
+**Analyze. Optimize. Rank.**
 
-\<p align="center">
-&#x20; An intelligent SEO analysis platform combining automated website auditing with Google Gemini AI to turn technical SEO findings into actionable optimization strategies.
-\</p>
+An intelligent SEO analysis platform combining automated website auditing with Google Gemini AI to turn technical SEO findings into actionable optimization strategies.
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Platform-AI%20Powered-527C68?style=for-the-badge](https://img.shields.io/badge/Platform-AI%20Powered-527C68?style=for-the-badge)" alt="AI Powered">
-&#x20; \<img src="[https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" alt="React">
-&#x20; \<img src="[https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" alt="FastAPI">
-&#x20; \<img src="[https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?style=for-the-badge](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?style=for-the-badge)" alt="Google Gemini">
-\</p>
+![Platform](https://img.shields.io/badge/Platform-AI%20Powered-527C68?style=for-the-badge)
+![Frontend](https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Backend](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![AI](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?style=for-the-badge)
 
 ---
 
@@ -31,16 +25,16 @@ Whether you're evaluating a website's SEO health or looking for ways to improve 
 
 ## 🚀 Platform Highlights
 
-| Feature                  | Description                                                        |
-| :----------------------- | :----------------------------------------------------------------- |
-| 🔍 Website Analyzer      | Analyze publicly accessible websites through their URLs.           |
-| 📊 SEO Health Score      | Get a custom SEO score out of 100 with a corresponding grade.      |
-| 📋 Audit Reports         | Review detailed SEO checks, warnings, and failed checks.           |
-| 🧠 Gemini AI Insights    | Generate contextual website analysis and optimization suggestions. |
-| ✍️ Metadata Optimization | Receive improved page title and meta description suggestions.      |
-| 💡 Smart Recommendations | Explore five AI-generated, prioritized recommendations.            |
-| 📈 Dashboard             | View audit summaries and recent analysis information.              |
-| ✅ Progress Tracking      | Track recommendations marked as resolved.                          |
+| Feature | Description |
+| :--- | :--- |
+| 🔍 Website Analyzer | Analyze publicly accessible websites through their URLs. |
+| 📊 SEO Health Score | Get a custom SEO score out of 100 with a corresponding grade. |
+| 📋 Audit Reports | Review detailed SEO checks, warnings, and failed checks. |
+| 🧠 Gemini AI Insights | Generate contextual website analysis and optimization suggestions. |
+| ✍️ Metadata Optimization | Receive improved page title and meta description suggestions. |
+| 💡 Smart Recommendations | Explore five AI-generated, prioritized recommendations. |
+| 📈 Dashboard | View audit summaries and recent analysis information. |
+| ✅ Progress Tracking | Track recommendations marked as resolved. |
 
 ---
 
@@ -74,13 +68,13 @@ Explore the platform's architecture, technology stack, objectives, and developme
 
 RankPulse currently evaluates five essential on-page SEO factors:
 
-| SEO Factor       | What It Evaluates                        |
-| :--------------- | :--------------------------------------- |
-| Page Title       | Title presence and length.               |
+| SEO Factor | What It Evaluates |
+| :--- | :--- |
+| Page Title | Title presence and length. |
 | Meta Description | Availability of a page meta description. |
-| H1 Heading       | Presence of the primary page heading.    |
-| Image Alt Text   | Images with missing alternative text.    |
-| Hyperlinks       | Detected internal and external links.    |
+| H1 Heading | Presence of the primary page heading. |
+| Image Alt Text | Images with missing alternative text. |
+| Hyperlinks | Detected internal and external links. |
 
 The analysis engine combines these checks into a custom SEO health score.
 
@@ -109,9 +103,7 @@ The AI service works alongside the Python SEO engine, combining rule-based analy
 
 ## 🏗️ System Architecture
 
-\<p align="center">
-&#x20; \<strong>How RankPulse Works\</strong>
-\</p>
+The following diagram illustrates the platform's analysis workflow:
 
 ```text
                   USER
@@ -149,23 +141,19 @@ The AI service works alongside the Python SEO engine, combining rule-based analy
 
 ## 🛠️ Technology Stack
 
-\<p align="center">
-&#x20; \<img src="[https://skillicons.dev/icons?i=react,vite,python,fastapi,css,git,github](https://skillicons.dev/icons?i=react,vite,python,fastapi,css,git,github)" alt="Technology Stack">
-\</p>
-
-| Category                  | Technology        |
-| :------------------------ | :---------------- |
-| Frontend                  | React.js          |
-| Build Tool                | Vite              |
-| Styling                   | CSS               |
-| Icons                     | Lucide React      |
-| Backend                   | Python            |
-| API Framework             | FastAPI           |
-| Web Extraction            | BeautifulSoup4    |
-| HTTP Requests             | Requests          |
-| AI Integration            | Google Gemini API |
-| Environment Configuration | Python dotenv     |
-| Version Control           | Git & GitHub      |
+| Category | Technology |
+| :--- | :--- |
+| Frontend | React.js |
+| Build Tool | Vite |
+| Styling | CSS |
+| Icons | Lucide React |
+| Backend | Python |
+| API Framework | FastAPI |
+| Web Extraction | BeautifulSoup4 |
+| HTTP Requests | Requests |
+| AI Integration | Google Gemini API |
+| Environment Configuration | Python dotenv |
+| Version Control | Git & GitHub |
 
 ---
 
@@ -224,11 +212,13 @@ cd ai-powered-seo-platform
 
 ### 2. Install backend dependencies
 
+Create a virtual environment:
+
 ```bash
 python -m venv venv
 ```
 
-Activate the environment on Windows:
+Activate it on Windows:
 
 ```bash
 venv\Scripts\activate
@@ -285,11 +275,11 @@ Frontend:
 
 ## 🔗 API Reference
 
-| Method | Endpoint         | Description                    |
-| :----- | :--------------- | :----------------------------- |
-| GET    | `/`              | Backend root endpoint.         |
-| GET    | `/api/v1/health` | Backend health check.          |
-| POST   | `/api/analyze`   | Website SEO analysis endpoint. |
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| GET | `/` | Backend root endpoint. |
+| GET | `/api/v1/health` | Backend health check. |
+| POST | `/api/analyze` | Website SEO analysis endpoint. |
 
 Interactive documentation is available through FastAPI Swagger UI at `/docs`.
 
@@ -307,19 +297,19 @@ Interactive documentation is available through FastAPI Swagger UI at `/docs`.
 
 ## 🗺️ Development Roadmap
 
-| Development Area                  | Status      |
-| :-------------------------------- | :---------- |
-| React dashboard and navigation    | Completed   |
-| Python SEO analysis engine        | Implemented |
-| FastAPI backend integration       | Implemented |
-| Gemini AI integration             | Implemented |
-| Audit report interface            | Implemented |
-| AI recommendation interface       | Implemented |
-| Advanced keyword research         | Planned     |
-| Google Search Console integration | Planned     |
-| Competitor analysis               | Planned     |
-| Backlink monitoring               | Planned     |
-| Advanced website crawling         | Planned     |
+| Development Area | Status |
+| :--- | :--- |
+| React dashboard and navigation | Completed |
+| Python SEO analysis engine | Implemented |
+| FastAPI backend integration | Implemented |
+| Gemini AI integration | Implemented |
+| Audit report interface | Implemented |
+| AI recommendation interface | Implemented |
+| Advanced keyword research | Planned |
+| Google Search Console integration | Planned |
+| Competitor analysis | Planned |
+| Backlink monitoring | Planned |
+| Advanced website crawling | Planned |
 
 ---
 
@@ -346,4 +336,14 @@ RankPulse aims to help website owners understand SEO issues, identify opportunit
 
 ---
 
-\<p align="center">   \<strong>RANKPULSE\</strong>   \<br>   \<em>by Veyor Labs\</em>   \<br>\<br>   \<strong>Analyze. Optimize. Rank.\</strong>   \<br>\<br>   Built with React, Python, FastAPI & Google Gemini AI. \</p>
+<div align="center">
+
+**RANKPULSE**
+
+*by Veyor Labs*
+
+**Analyze. Optimize. Rank.**
+
+Built with React, Python, FastAPI & Google Gemini AI.
+
+</div>
