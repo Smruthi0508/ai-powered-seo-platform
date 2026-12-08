@@ -1,67 +1,144 @@
+
 import React from 'react';
-import { Menu, Globe, ExternalLink, ArrowRight, Sparkles } from 'lucide-react';
+import {
+  Menu,
+  Globe,
+  ArrowRight,
+  Sparkles,
+  ChevronRight
+} from 'lucide-react';
+
 import { useAudit } from '../../context/AuditContext';
 
 export default function Header({ onToggleMenu }) {
-  const { activeTab, activeAudit, setActiveTab } = useAudit();
+  const {
+    activeTab,
+    activeAudit,
+    setActiveTab
+  } = useAudit();
 
-  const getPageTitle = () => {
-    switch (activeTab) {
-      case 'dashboard':
-        return 'Overview Dashboard';
-      case 'analyzer':
-        return 'Website SEO Analyzer';
-      case 'report':
-        return 'Comprehensive SEO Audit Report';
-      case 'recommendations':
-        return 'Optimization Recommendations';
-      case 'about':
-        return 'About the Project';
-      default:
-        return 'SEO Platform';
+  const pageDetails = {
+    dashboard: {
+      title: 'Overview Dashboard',
+      subtitle: 'Monitor your website SEO performance'
+    },
+    analyzer: {
+      title: 'Website SEO Analyzer',
+      subtitle: 'Analyze your website and discover opportunities'
+    },
+    report: {
+      title: 'Comprehensive SEO Audit Report',
+      subtitle: 'Review your website audit results'
+    },
+    recommendations: {
+      title: 'Optimization Recommendations',
+      subtitle: 'Turn SEO insights into actionable improvements'
+    },
+    about: {
+      title: 'About RankPulse',
+      subtitle: 'Learn about the platform and its technology'
     }
   };
 
+  const currentPage = pageDetails[activeTab] || {
+    title: 'RankPulse',
+    subtitle: 'AI-powered SEO intelligence'
+  };
+
+  const scoreColor =
+    activeAudit?.overallScore >= 80
+      ? '#527c68'
+      : activeAudit?.overallScore >= 60
+        ? '#b88735'
+        : '#c45d55';
+
   return (
     <header className="top-header">
+      {/* Left Section */}
       <div className="header-left">
-        <button 
-          className="menu-toggle-btn" 
+        <button
+          className="menu-toggle-btn"
           onClick={onToggleMenu}
           aria-label="Toggle navigation menu"
+          type="button"
         >
           <Menu size={20} />
         </button>
 
         <div className="header-context-title">
-          <h1 className="page-title">{getPageTitle()}</h1>
+          <div className="header-breadcrumb">
+            <span>RANKPULSE</span>
+            <ChevronRight size={13} />
+            <span className="header-current-section">
+              {activeTab === 'about'
+                ? 'PROJECT'
+                : activeTab === 'dashboard'
+                  ? 'WORKSPACE'
+                  : 'SEO TOOLS'}
+            </span>
+          </div>
+
+          <h1 className="page-title">
+            {currentPage.title}
+          </h1>
+
+          <p
+            style={{
+              margin: '3px 0 0',
+              fontSize: '0.76rem',
+              color: '#858a80',
+              lineHeight: 1.4
+            }}
+          >
+            {currentPage.subtitle}
+          </p>
         </div>
       </div>
 
+      {/* Right Section */}
       <div className="header-right">
         {activeAudit && (
-          <div className="active-site-pill" title={`Currently inspecting: ${activeAudit.url}`}>
-            <Globe size={14} />
-            <span>{activeAudit.domain}</span>
-            <span style={{ 
-              backgroundColor: activeAudit.overallScore >= 80 ? '#10b981' : activeAudit.overallScore >= 60 ? '#f59e0b' : '#ef4444',
-              color: '#ffffff',
-              fontSize: '0.68rem',
-              padding: '1px 6px',
-              borderRadius: '999px',
-              fontWeight: 700
-            }}>
+          <div
+            className="active-site-pill"
+            title={`Currently inspecting: ${activeAudit.url}`}
+          >
+            <Globe size={15} />
+
+            <span className="active-site-domain">
+              {activeAudit.domain}
+            </span>
+
+            <span
+              style={{
+                backgroundColor: `${scoreColor}18`,
+                color: scoreColor,
+                fontSize: '0.7rem',
+                padding: '4px 8px',
+                borderRadius: '20px',
+                fontWeight: 700,
+                whiteSpace: 'nowrap'
+              }}
+            >
               {activeAudit.overallScore}/100
             </span>
           </div>
         )}
 
         {activeTab !== 'analyzer' && (
-          <button 
+          <button
             className="btn-primary-action"
-            style={{ padding: '8px 16px', fontSize: '0.84rem' }}
+            style={{
+              padding: '9px 15px',
+              fontSize: '0.82rem',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              whiteSpace: 'nowrap'
+            }}
             onClick={() => setActiveTab('analyzer')}
+            type="button"
           >
+            <Sparkles size={15} />
             <span>Audit Site</span>
             <ArrowRight size={14} />
           </button>

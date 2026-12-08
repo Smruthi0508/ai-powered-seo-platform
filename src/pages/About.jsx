@@ -1,241 +1,1056 @@
+
 import React from 'react';
-import { 
-  GraduationCap, 
-  Code2, 
-  Server, 
-  Sparkles, 
-  CheckCircle, 
-  Cpu, 
-  ShieldCheck, 
-  Layers, 
-  FileCode,
+import {
+  GraduationCap,
+  Code2,
+  Server,
+  Sparkles,
+  CheckCircle2,
+  Cpu,
+  ShieldCheck,
+  Layers,
   Globe2,
-  Workflow
+  Workflow,
+  BrainCircuit,
+  Database,
+  Target,
+  Rocket,
+  ArrowRight,
+  Terminal,
+  Search,
+  FileText,
+  Image,
+  Link2,
+  Gauge,
+  Zap,
+  Building2,
+  Clock,
+  Lock,
+  Activity,
+  Lightbulb
 } from 'lucide-react';
 
 export default function About() {
+  const colors = {
+    green: '#527c68',
+    dark: '#365d49',
+    deep: '#263b30',
+    ivory: '#f5f1e6',
+    card: '#fffdf7',
+    text: '#26352d',
+    muted: '#777d73',
+    border: '#e1dfd3',
+    soft: '#eaf0e7',
+    blue: '#547d91',
+    blueSoft: '#edf3f5'
+  };
+
   const techStack = [
-    { name: 'React.js', role: 'Frontend UI Framework', badge: 'v18.3' },
-    { name: 'Vite', role: 'Modern Lightning Build Tool', badge: 'v6.1' },
-    { name: 'Lucide React', role: 'Accessible Vector Icon Suite', badge: 'v0.475' },
-    { name: 'Pure CSS Variables', role: 'Navy & Blue SaaS Design System', badge: 'Custom' },
-    { name: 'Python FastAPI', role: 'Planned Backend Microservice', badge: 'FastAPI' },
-    { name: 'BeautifulSoup / Scrapy', role: 'Crawler & DOM Parsing Engine', badge: 'Roadmap' }
+    { name: 'React.js', role: 'Frontend UI Framework', badge: 'v18.3', icon: Layers },
+    { name: 'Vite', role: 'Frontend Development & Build Tool', badge: 'v6.1', icon: Zap },
+    { name: 'Lucide React', role: 'Icon Library', badge: 'v0.475', icon: Code2 },
+    { name: 'CSS', role: 'Custom Responsive User Interface', badge: 'Custom', icon: FileText },
+    { name: 'Python', role: 'Backend Programming Language', badge: 'Python', icon: Code2 },
+    { name: 'FastAPI', role: 'REST API Backend Framework', badge: 'Active', icon: Server },
+    { name: 'BeautifulSoup4', role: 'HTML Parsing & Content Extraction', badge: 'Active', icon: Search },
+    { name: 'Requests', role: 'Website HTTP Requests', badge: 'Active', icon: Globe2 },
+    { name: 'Google Gemini AI', role: 'AI-Powered SEO Analysis', badge: 'Gemini 3.5 Flash Lite', icon: BrainCircuit }
+  ];
+
+  const seoChecks = [
+    { title: 'Page Title', desc: 'Checks title availability and length.', icon: FileText },
+    { title: 'Meta Description', desc: 'Checks whether a description is present.', icon: FileText },
+    { title: 'H1 Heading', desc: 'Evaluates the main page heading.', icon: Target },
+    { title: 'Image Alt Text', desc: 'Checks image alternative text attributes.', icon: Image },
+    { title: 'Link Analysis', desc: 'Identifies internal and external links.', icon: Link2 }
+  ];
+
+  const workflow = [
+    {
+      number: '01',
+      title: 'Website Input',
+      desc: 'The user submits a publicly accessible website URL.',
+      icon: Globe2
+    },
+    {
+      number: '02',
+      title: 'Python SEO Engine',
+      desc: 'Requests and BeautifulSoup extract and evaluate webpage elements.',
+      icon: Search
+    },
+    {
+      number: '03',
+      title: 'Content Extraction',
+      desc: 'Relevant webpage text and audit results are prepared for analysis.',
+      icon: Database
+    },
+    {
+      number: '04',
+      title: 'Gemini AI Analysis',
+      desc: 'Gemini generates contextual insights and SEO recommendations.',
+      icon: BrainCircuit
+    },
+    {
+      number: '05',
+      title: 'Results & Insights',
+      desc: 'RankPulse displays the SEO score, findings and improvement suggestions.',
+      icon: Gauge
+    }
   ];
 
   const milestones = [
     {
-      phase: 'Phase 1 (Completed)',
-      title: 'Responsive Frontend & Rule-Based Audit Simulator',
-      desc: 'Built modern SaaS dashboard UI, automated 28 on-page SEO checkpoints, SERP snippet preview, image alt audits, and interactive recommendation trackers.',
-      status: 'active'
+      phase: 'PHASE 01',
+      title: 'Frontend Development',
+      desc: 'Developed the React dashboard, website analyzer, audit reports, recommendation management and project information interface.',
+      status: 'Completed'
     },
     {
-      phase: 'Phase 2 (FastAPI Integration)',
-      title: 'Python FastAPI Crawler Service',
-      desc: 'Connect the decoupled API service to a Python backend using requests, BeautifulSoup, or Playwright for headless live page scraping.',
-      status: 'upcoming'
+      phase: 'PHASE 02',
+      title: 'Python SEO Engine & FastAPI',
+      desc: 'Implemented website fetching, HTML parsing, on-page SEO checks and REST API integration between the frontend and backend.',
+      status: 'Completed'
     },
     {
-      phase: 'Phase 3 (AI Ranking Engine)',
-      title: 'AI Semantic Keyword & Meta Generation',
-      desc: 'Integrate LLMs to suggest semantic topic clusters, automatically draft meta descriptions, and rewrite titles for CTR optimization.',
-      status: 'upcoming'
+      phase: 'PHASE 03',
+      title: 'Gemini AI Integration',
+      desc: 'Integrated Google Gemini AI for website topic identification, search intent analysis, metadata suggestions and prioritized recommendations.',
+      status: 'Completed'
+    },
+    {
+      phase: 'PHASE 04',
+      title: 'Advanced SEO Intelligence',
+      desc: 'Planned enhancements include expanded technical SEO checks, keyword research, backlink analysis, ranking data and deeper website crawling.',
+      status: 'Future'
     }
   ];
 
+  const panelStyle = {
+    background: colors.card,
+    border: `1px solid ${colors.border}`,
+    borderRadius: '16px',
+    padding: '24px',
+    marginBottom: '20px',
+    boxShadow: '0 3px 12px rgba(38,53,45,0.035)'
+  };
+
+  const sectionHeading = {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+    color: colors.text,
+    fontSize: '1.12rem',
+    fontWeight: 800,
+    margin: 0
+  };
+
+  const sectionDescription = {
+    fontSize: '0.83rem',
+    color: colors.muted,
+    lineHeight: 1.65,
+    marginTop: '7px',
+    marginBottom: '20px'
+  };
+
   return (
-    <div>
-      {/* Project Overview Card */}
-      <div className="card" style={{ marginBottom: '28px', padding: '32px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px', flexWrap: 'wrap' }}>
-          <span className="badge badge-info">
-            RankPulse by Veyor Labs
-          </span>
-          <span className="badge badge-success">
-            Analyze. Optimize. Rank.
-          </span>
-          <span className="badge badge-neutral">
-            <GraduationCap size={14} /> College Project
-          </span>
-        </div>
+    <div style={{ color: colors.text, paddingBottom: '25px' }}>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '16px', flexWrap: 'wrap' }}>
-          <div style={{ 
-            width: '56px', 
-            height: '56px', 
-            borderRadius: '12px', 
-            background: '#ffffff', 
-            border: '1px solid #e2e8f0', 
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
-            padding: '6px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0
+      {/* PAGE HEADER */}
+      <div style={{ marginBottom: '23px' }}>
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          marginBottom: '9px'
+        }}>
+          <GraduationCap size={18} color={colors.green} />
+          <span style={{
+            fontSize: '0.73rem',
+            fontWeight: 800,
+            letterSpacing: '0.8px',
+            color: colors.green
           }}>
-            <img 
-              src="/rankpulse-icon.png" 
-              alt="RankPulse Logo" 
-              style={{ width: '100%', height: '100%', objectFit: 'contain' }} 
-            />
-          </div>
-          <div>
-            <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', lineHeight: 1.2 }}>
-              RankPulse
-            </h2>
-            <div style={{ fontSize: '1rem', fontWeight: 600, color: '#0284c7', marginTop: '2px' }}>
-              Analyze. Optimize. Rank. &mdash; by Veyor Labs
-            </div>
-          </div>
+            PROJECT INFORMATION
+          </span>
         </div>
 
-        <p style={{ color: '#475569', fontSize: '0.98rem', lineHeight: 1.7, marginBottom: '20px' }}>
-          <strong>RankPulse</strong> by <strong>Veyor Labs</strong> is an AI-Powered SEO Optimization &amp; Search Ranking Platform 
-          engineered to evaluate on-page technical factors, score website health, simulate Google search result 
-          snippets, and translate complex algorithmic webmaster guidelines into clear, prioritized developer fixes.
+        <h1 style={{
+          fontSize: '1.8rem',
+          fontWeight: 850,
+          letterSpacing: '-0.7px',
+          margin: '0 0 8px',
+          color: colors.text
+        }}>
+          About RankPulse
+        </h1>
+
+        <p style={{
+          fontSize: '0.9rem',
+          color: colors.muted,
+          margin: 0,
+          lineHeight: 1.6
+        }}>
+          Discover the technology, architecture and intelligence behind the platform.
         </p>
-
-        {/* Identity & Metadata Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', marginBottom: '20px' }}>
-          <div style={{ background: '#f8fafc', padding: '12px 16px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-            <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Product Name</div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>RankPulse</div>
-          </div>
-          <div style={{ background: '#f8fafc', padding: '12px 16px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-            <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Organization</div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0284c7', marginTop: '2px' }}>Veyor Labs</div>
-          </div>
-          <div style={{ background: '#f8fafc', padding: '12px 16px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-            <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Brand Tagline</div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>Analyze. Optimize. Rank.</div>
-          </div>
-        </div>
-
-        <div style={{ background: '#f0f9ff', border: '1px solid #bae6fd', borderRadius: '12px', padding: '18px', color: '#0369a1' }}>
-          <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Cpu size={18} />
-            Academic Transparency Note on AI &amp; Rule-Based Engine
-          </h4>
-          <p style={{ fontSize: '0.86rem', lineHeight: 1.5 }}>
-            To maintain academic integrity and rigorous methodology, initial evaluation operates via a deterministic, 
-            rule-based SEO audit engine. This guarantees accurate, repeatable testing of title tags, meta descriptions, 
-            H1 headings, image alternative text, and canonical tags before introducing non-deterministic generative AI models.
-          </p>
-        </div>
       </div>
 
-      {/* Architecture & Tech Stack Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px', marginBottom: '28px' }}>
-        
-        {/* Frontend Architecture */}
-        <div className="card">
-          <div className="card-header-clean">
-            <h3 className="card-title">
-              <Code2 size={18} color="#0284c7" />
-              Technology Stack
-            </h3>
+      {/* HERO */}
+      <section style={{
+        background: `linear-gradient(125deg, ${colors.deep} 0%, ${colors.dark} 100%)`,
+        borderRadius: '18px',
+        padding: 'clamp(24px, 4vw, 38px)',
+        marginBottom: '20px',
+        color: '#ffffff',
+        position: 'relative',
+        overflow: 'hidden'
+      }}>
+        <div style={{
+          position: 'absolute',
+          width: '260px',
+          height: '260px',
+          borderRadius: '50%',
+          border: '1px solid rgba(255,255,255,0.09)',
+          right: '-75px',
+          top: '-100px'
+        }} />
+
+        <div style={{
+          position: 'absolute',
+          width: '180px',
+          height: '180px',
+          borderRadius: '50%',
+          border: '1px solid rgba(255,255,255,0.08)',
+          right: '15px',
+          bottom: '-120px'
+        }} />
+
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div style={{
+            display: 'flex',
+            gap: '8px',
+            flexWrap: 'wrap',
+            marginBottom: '23px'
+          }}>
+            <span style={{
+              background: 'rgba(255,255,255,0.13)',
+              border: '1px solid rgba(255,255,255,0.18)',
+              padding: '7px 11px',
+              borderRadius: '20px',
+              fontSize: '0.72rem',
+              fontWeight: 750
+            }}>
+              <Sparkles size={12} style={{ display: 'inline', marginRight: '5px' }} />
+              AI-POWERED SEO
+            </span>
+
+            <span style={{
+              background: 'rgba(255,255,255,0.13)',
+              border: '1px solid rgba(255,255,255,0.18)',
+              padding: '7px 11px',
+              borderRadius: '20px',
+              fontSize: '0.72rem',
+              fontWeight: 750
+            }}>
+              COLLEGE PROJECT
+            </span>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {techStack.map((tech, idx) => (
-              <div 
-                key={idx}
-                style={{ 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'space-between',
-                  padding: '10px 14px',
-                  background: '#f8fafc',
-                  borderRadius: '8px',
-                  border: '1px solid #e2e8f0'
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '17px',
+            flexWrap: 'wrap',
+            marginBottom: '17px'
+          }}>
+            <div style={{
+              width: '65px',
+              height: '65px',
+              borderRadius: '16px',
+              background: '#ffffff',
+              padding: '7px',
+              display: 'grid',
+              placeItems: 'center',
+              flexShrink: 0
+            }}>
+              <img
+                src="/rankpulse-icon.png"
+                alt="RankPulse Logo"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain'
                 }}
-              >
-                <div>
-                  <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.9rem' }}>{tech.name}</div>
-                  <div style={{ fontSize: '0.76rem', color: '#64748b' }}>{tech.role}</div>
+              />
+            </div>
+
+            <div>
+              <h2 style={{
+                fontSize: 'clamp(2rem, 5vw, 2.8rem)',
+                fontWeight: 900,
+                letterSpacing: '-1.5px',
+                lineHeight: 1.1,
+                margin: 0
+              }}>
+                RankPulse
+              </h2>
+              <p style={{
+                color: '#d7e5d9',
+                fontWeight: 650,
+                fontSize: '0.9rem',
+                margin: '6px 0 0'
+              }}>
+                by Veyor Labs
+              </p>
+            </div>
+          </div>
+
+          <h3 style={{
+            fontSize: '1.12rem',
+            fontWeight: 750,
+            margin: '0 0 12px',
+            color: '#e5eee5'
+          }}>
+            Analyze. Optimize. Rank.
+          </h3>
+
+          <p style={{
+            color: '#d4e1d5',
+            fontSize: '0.9rem',
+            lineHeight: 1.8,
+            maxWidth: '760px',
+            margin: '0 0 22px'
+          }}>
+            RankPulse is an AI-powered SEO optimization platform that
+            combines Python-based website analysis with Google Gemini AI.
+            It evaluates key on-page SEO elements, calculates a custom
+            SEO health score and transforms audit findings into practical
+            recommendations.
+          </p>
+
+          <div style={{
+            display: 'flex',
+            gap: '10px',
+            flexWrap: 'wrap'
+          }}>
+            {[
+              'React + Vite',
+              'Python + FastAPI',
+              'Google Gemini AI'
+            ].map(item => (
+              <span key={item} style={{
+                padding: '8px 12px',
+                borderRadius: '8px',
+                background: 'rgba(255,255,255,0.11)',
+                border: '1px solid rgba(255,255,255,0.15)',
+                fontSize: '0.76rem',
+                fontWeight: 650,
+                color: '#ffffff'
+              }}>
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROJECT DETAILS */}
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(155px, 1fr))',
+        gap: '13px',
+        marginBottom: '20px'
+      }}>
+        {[
+          { label: 'Product Name', value: 'RankPulse', icon: Layers },
+          { label: 'Organization', value: 'Veyor Labs', icon: Building2 },
+          { label: 'AI Engine', value: 'Gemini 3.5 Flash Lite', icon: BrainCircuit },
+          { label: 'Backend', value: 'Python + FastAPI', icon: Server }
+        ].map(item => {
+          const Icon = item.icon;
+          return (
+            <div key={item.label} style={{
+              background: colors.card,
+              border: `1px solid ${colors.border}`,
+              borderRadius: '13px',
+              padding: '17px'
+            }}>
+              <div style={{
+                width: '35px',
+                height: '35px',
+                display: 'grid',
+                placeItems: 'center',
+                background: colors.soft,
+                color: colors.greenDark,
+                borderRadius: '9px',
+                marginBottom: '12px'
+              }}>
+                <Icon size={18} />
+              </div>
+
+              <div style={{
+                fontSize: '0.71rem',
+                color: colors.muted,
+                fontWeight: 700,
+                marginBottom: '5px'
+              }}>
+                {item.label}
+              </div>
+
+              <div style={{
+                fontSize: '0.91rem',
+                fontWeight: 800,
+                color: colors.text,
+                overflowWrap: 'anywhere'
+              }}>
+                {item.value}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* OBJECTIVES */}
+      <section style={panelStyle}>
+        <h3 style={sectionHeading}>
+          <Target size={20} color={colors.green} />
+          Project Objectives
+        </h3>
+
+        <p style={sectionDescription}>
+          The primary goals behind developing RankPulse.
+        </p>
+
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+          gap: '12px'
+        }}>
+          {[
+            {
+              title: 'Automated SEO Analysis',
+              desc: 'Evaluate essential on-page SEO factors automatically.',
+              icon: Search
+            },
+            {
+              title: 'AI-Powered Insights',
+              desc: 'Use Gemini AI to generate contextual website insights.',
+              icon: BrainCircuit
+            },
+            {
+              title: 'Actionable Recommendations',
+              desc: 'Present practical suggestions to address SEO issues.',
+              icon: Lightbulb
+            },
+            {
+              title: 'Accessible Reporting',
+              desc: 'Display audit findings through a unified dashboard.',
+              icon: Gauge
+            }
+          ].map(item => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} style={{
+                padding: '16px',
+                borderRadius: '11px',
+                background: '#faf9f3',
+                border: `1px solid ${colors.border}`
+              }}>
+                <Icon size={21} color={colors.green} style={{ marginBottom: '11px' }} />
+                <h4 style={{
+                  fontSize: '0.89rem',
+                  fontWeight: 800,
+                  margin: '0 0 6px',
+                  color: colors.text
+                }}>
+                  {item.title}
+                </h4>
+                <p style={{
+                  color: colors.muted,
+                  fontSize: '0.79rem',
+                  lineHeight: 1.6,
+                  margin: 0
+                }}>
+                  {item.desc}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* SEO AUDIT SCOPE */}
+      <section style={panelStyle}>
+        <h3 style={sectionHeading}>
+          <ShieldCheck size={20} color={colors.green} />
+          Implemented SEO Audit Checks
+        </h3>
+
+        <p style={sectionDescription}>
+          The current Python analyzer evaluates five core on-page SEO factors.
+        </p>
+
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(205px, 1fr))',
+          gap: '11px'
+        }}>
+          {seoChecks.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} style={{
+                display: 'flex',
+                gap: '12px',
+                alignItems: 'center',
+                padding: '14px',
+                border: `1px solid ${colors.border}`,
+                borderRadius: '10px',
+                background: '#faf9f3'
+              }}>
+                <div style={{
+                  width: '37px',
+                  height: '37px',
+                  flexShrink: 0,
+                  display: 'grid',
+                  placeItems: 'center',
+                  borderRadius: '9px',
+                  background: colors.soft,
+                  color: colors.greenDark
+                }}>
+                  <Icon size={18} />
                 </div>
-                <span className="badge badge-neutral" style={{ fontSize: '0.72rem' }}>
+
+                <div>
+                  <div style={{
+                    fontWeight: 750,
+                    fontSize: '0.84rem',
+                    color: colors.text
+                  }}>
+                    {item.title}
+                  </div>
+                  <div style={{
+                    fontSize: '0.73rem',
+                    color: colors.muted,
+                    marginTop: '3px',
+                    lineHeight: 1.4
+                  }}>
+                    {item.desc}
+                  </div>
+                </div>
+
+                <CheckCircle2
+                  size={16}
+                  color={colors.green}
+                  style={{ marginLeft: 'auto', flexShrink: 0 }}
+                />
+              </div>
+            );
+          })}
+        </div>
+
+        <div style={{
+          marginTop: '15px',
+          background: '#edf3eb',
+          border: '1px solid #d8e5d5',
+          borderRadius: '9px',
+          padding: '12px 14px',
+          display: 'flex',
+          alignItems: 'flex-start',
+          gap: '9px'
+        }}>
+          <ShieldCheck size={17} color={colors.greenDark} style={{ flexShrink: 0 }} />
+          <p style={{
+            color: colors.greenDark,
+            fontSize: '0.77rem',
+            lineHeight: 1.6,
+            margin: 0
+          }}>
+            These checks form the current audit scope. The SEO health score
+            is an internal RankPulse metric and is not an official Google score.
+          </p>
+        </div>
+      </section>
+
+      {/* TECH STACK */}
+      <section style={panelStyle}>
+        <h3 style={sectionHeading}>
+          <Code2 size={20} color={colors.green} />
+          Technology Stack
+        </h3>
+
+        <p style={sectionDescription}>
+          Tools and frameworks used to build the RankPulse platform.
+        </p>
+
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(245px, 1fr))',
+          gap: '11px'
+        }}>
+          {techStack.map(tech => {
+            const Icon = tech.icon;
+            return (
+              <div key={tech.name} style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                padding: '13px',
+                background: '#faf9f3',
+                border: `1px solid ${colors.border}`,
+                borderRadius: '10px'
+              }}>
+                <div style={{
+                  width: '39px',
+                  height: '39px',
+                  flexShrink: 0,
+                  borderRadius: '10px',
+                  display: 'grid',
+                  placeItems: 'center',
+                  background: colors.soft,
+                  color: colors.greenDark
+                }}>
+                  <Icon size={19} />
+                </div>
+
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{
+                    fontWeight: 800,
+                    fontSize: '0.86rem',
+                    color: colors.text
+                  }}>
+                    {tech.name}
+                  </div>
+                  <div style={{
+                    fontSize: '0.73rem',
+                    color: colors.muted,
+                    marginTop: '3px'
+                  }}>
+                    {tech.role}
+                  </div>
+                </div>
+
+                <span style={{
+                  fontSize: '0.65rem',
+                  fontWeight: 750,
+                  color: colors.greenDark,
+                  background: colors.soft,
+                  borderRadius: '6px',
+                  padding: '5px 7px',
+                  textAlign: 'center',
+                  maxWidth: '110px'
+                }}>
                   {tech.badge}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ARCHITECTURE */}
+      <section style={panelStyle}>
+        <h3 style={sectionHeading}>
+          <Server size={20} color={colors.green} />
+          System Architecture
+        </h3>
+
+        <p style={sectionDescription}>
+          RankPulse uses a frontend-backend architecture with a separate
+          Python analysis engine and Gemini AI integration.
+        </p>
+
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
+          gap: '10px',
+          alignItems: 'stretch'
+        }}>
+          {[
+            {
+              title: 'React Frontend',
+              subtitle: 'User Interface',
+              detail: 'Dashboard, analyzer and reports',
+              icon: Layers
+            },
+            {
+              title: 'FastAPI Backend',
+              subtitle: 'REST API',
+              detail: 'Receives requests and coordinates analysis',
+              icon: Server
+            },
+            {
+              title: 'Python SEO Engine',
+              subtitle: 'Analysis Layer',
+              detail: 'Requests + BeautifulSoup',
+              icon: Cpu
+            },
+            {
+              title: 'Gemini AI',
+              subtitle: 'Intelligence Layer',
+              detail: 'Insights and recommendations',
+              icon: BrainCircuit
+            }
+          ].map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} style={{
+                border: `1px solid ${colors.border}`,
+                borderRadius: '11px',
+                background: '#faf9f3',
+                padding: '17px',
+                textAlign: 'center'
+              }}>
+                <div style={{
+                  width: '43px',
+                  height: '43px',
+                  margin: '0 auto 11px',
+                  borderRadius: '12px',
+                  display: 'grid',
+                  placeItems: 'center',
+                  background: colors.soft,
+                  color: colors.greenDark
+                }}>
+                  <Icon size={21} />
+                </div>
+
+                <div style={{
+                  fontSize: '0.86rem',
+                  fontWeight: 800,
+                  color: colors.text
+                }}>
+                  {item.title}
+                </div>
+
+                <div style={{
+                  color: colors.green,
+                  fontSize: '0.71rem',
+                  fontWeight: 750,
+                  marginTop: '4px'
+                }}>
+                  {item.subtitle}
+                </div>
+
+                <div style={{
+                  color: colors.muted,
+                  fontSize: '0.73rem',
+                  marginTop: '8px',
+                  lineHeight: 1.5
+                }}>
+                  {item.detail}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div style={{
+          marginTop: '18px',
+          background: '#f1f0e9',
+          border: `1px solid ${colors.border}`,
+          borderRadius: '10px',
+          padding: '16px'
+        }}>
+          <div style={{
+            fontSize: '0.72rem',
+            fontWeight: 800,
+            color: colors.muted,
+            marginBottom: '10px',
+            letterSpacing: '0.6px'
+          }}>
+            CURRENT API ENDPOINTS
+          </div>
+
+          <div style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '9px'
+          }}>
+            {[
+              { method: 'POST', path: '/api/analyze', description: 'Website SEO analysis' },
+              { method: 'GET', path: '/api/v1/health', description: 'Backend health check' }
+            ].map(endpoint => (
+              <div key={endpoint.path} style={{
+                display: 'flex',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '9px',
+                fontFamily: 'monospace',
+                fontSize: '0.79rem'
+              }}>
+                <span style={{
+                  background: endpoint.method === 'POST' ? '#e9efe5' : '#edf3f5',
+                  color: endpoint.method === 'POST' ? colors.greenDark : colors.blue,
+                  padding: '4px 7px',
+                  borderRadius: '5px',
+                  fontWeight: 800,
+                  fontSize: '0.68rem'
+                }}>
+                  {endpoint.method}
+                </span>
+                <strong style={{ color: colors.text }}>{endpoint.path}</strong>
+                <span style={{
+                  color: colors.muted,
+                  fontFamily: 'inherit',
+                  fontSize: '0.72rem'
+                }}>
+                  — {endpoint.description}
                 </span>
               </div>
             ))}
           </div>
         </div>
+      </section>
 
-        {/* Backend Readiness & API Layer */}
-        <div className="card">
-          <div className="card-header-clean">
-            <h3 className="card-title">
-              <Server size={18} color="#0284c7" />
-              FastAPI Backend Readiness
-            </h3>
-          </div>
+      {/* AI WORKFLOW */}
+      <section style={panelStyle}>
+        <h3 style={sectionHeading}>
+          <Workflow size={20} color={colors.green} />
+          AI-Powered Analysis Workflow
+        </h3>
 
-          <p style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.6, marginBottom: '14px' }}>
-            The frontend is engineered with an isolated API service layer (<code>src/services/api.js</code>) 
-            following RESTful client-server design principles. Once the Python FastAPI backend is spun up, 
-            simply configure <code>VITE_API_BASE_URL</code>:
-          </p>
+        <p style={sectionDescription}>
+          How a website moves through the RankPulse analysis pipeline.
+        </p>
 
-          <div style={{ background: '#0f172a', color: '#e2e8f0', padding: '14px', borderRadius: '8px', fontFamily: 'monospace', fontSize: '0.78rem', marginBottom: '14px', lineHeight: 1.5 }}>
-            <span style={{ color: '#38bdf8' }}># Python FastAPI endpoint structure:</span><br />
-            POST /api/v1/analyze<br />
-            GET &nbsp;/api/v1/history<br />
-            GET &nbsp;/api/v1/health
-          </div>
+        <div style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '0'
+        }}>
+          {workflow.map((step, index) => {
+            const Icon = step.icon;
+            const last = index === workflow.length - 1;
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', color: '#047857', background: '#ecfdf5', padding: '10px 14px', borderRadius: '8px', border: '1px solid #a7f3d0' }}>
-            <CheckCircle size={16} />
-            <span>Decoupled architecture: zero backend code mixed into UI components.</span>
-          </div>
-        </div>
-      </div>
+            return (
+              <div key={step.number} style={{
+                display: 'flex',
+                gap: '14px',
+                position: 'relative',
+                paddingBottom: last ? 0 : '19px'
+              }}>
+                <div style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  flexShrink: 0
+                }}>
+                  <div style={{
+                    width: '43px',
+                    height: '43px',
+                    borderRadius: '12px',
+                    background: colors.soft,
+                    color: colors.greenDark,
+                    display: 'grid',
+                    placeItems: 'center'
+                  }}>
+                    <Icon size={20} />
+                  </div>
 
-      {/* Project Roadmap & Evolution */}
-      <div className="card">
-        <div className="card-header-clean">
-          <div>
-            <h3 className="card-title">
-              <Workflow size={20} color="#0284c7" />
-              Project Development Roadmap
-            </h3>
-            <p className="card-desc">
-              Phased development plan from initial client prototype to full-stack AI platform.
-            </p>
-          </div>
-        </div>
+                  {!last && (
+                    <div style={{
+                      width: '2px',
+                      flex: 1,
+                      minHeight: '20px',
+                      background: '#dce5d9',
+                      marginTop: '5px'
+                    }} />
+                  )}
+                </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          {milestones.map((m, idx) => (
-            <div 
-              key={idx}
-              style={{ 
-                borderLeft: m.status === 'active' ? '4px solid #10b981' : '4px solid #94a3b8',
-                paddingLeft: '16px',
-                background: '#f8fafc',
-                padding: '16px 20px',
-                borderRadius: '0 12px 12px 0',
-                border: '1px solid #e2e8f0',
-                borderLeftWidth: '4px',
-                borderLeftColor: m.status === 'active' ? '#10b981' : '#cbd5e1'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                <span className={`badge ${m.status === 'active' ? 'badge-success' : 'badge-neutral'}`}>
-                  {m.phase}
-                </span>
-                <span style={{ fontWeight: 700, fontSize: '0.96rem', color: '#0f172a' }}>
-                  {m.title}
-                </span>
+                <div style={{ paddingTop: '2px' }}>
+                  <div style={{
+                    fontSize: '0.68rem',
+                    fontWeight: 800,
+                    color: colors.green,
+                    letterSpacing: '0.7px',
+                    marginBottom: '4px'
+                  }}>
+                    STEP {step.number}
+                  </div>
+
+                  <h4 style={{
+                    fontSize: '0.91rem',
+                    fontWeight: 800,
+                    color: colors.text,
+                    margin: '0 0 5px'
+                  }}>
+                    {step.title}
+                  </h4>
+
+                  <p style={{
+                    color: colors.muted,
+                    fontSize: '0.8rem',
+                    lineHeight: 1.6,
+                    margin: 0
+                  }}>
+                    {step.desc}
+                  </p>
+                </div>
               </div>
-              <p style={{ fontSize: '0.86rem', color: '#64748b', lineHeight: 1.5 }}>
-                {m.desc}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
+      </section>
+
+      {/* ROADMAP */}
+      <section style={panelStyle}>
+        <h3 style={sectionHeading}>
+          <Rocket size={20} color={colors.green} />
+          Project Development Roadmap
+        </h3>
+
+        <p style={sectionDescription}>
+          Development journey from the frontend prototype to an AI-powered SEO platform.
+        </p>
+
+        <div style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '12px'
+        }}>
+          {milestones.map((item, index) => {
+            const completed = item.status === 'Completed';
+
+            return (
+              <div key={item.phase} style={{
+                padding: '17px',
+                borderRadius: '11px',
+                border: `1px solid ${completed ? '#d6e2d4' : colors.border}`,
+                borderLeft: `4px solid ${completed ? colors.green : '#b5ad9c'}`,
+                background: completed ? '#f4f7f0' : '#faf9f3'
+              }}>
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '9px',
+                  flexWrap: 'wrap',
+                  marginBottom: '8px'
+                }}>
+                  <span style={{
+                    fontSize: '0.67rem',
+                    fontWeight: 800,
+                    color: colors.muted,
+                    letterSpacing: '0.7px'
+                  }}>
+                    {item.phase}
+                  </span>
+
+                  <span style={{
+                    background: completed ? colors.soft : '#efede5',
+                    color: completed ? colors.greenDark : colors.muted,
+                    borderRadius: '20px',
+                    padding: '5px 9px',
+                    fontSize: '0.67rem',
+                    fontWeight: 800
+                  }}>
+                    {completed ? '✓ Completed' : 'Planned'}
+                  </span>
+                </div>
+
+                <h4 style={{
+                  fontSize: '0.93rem',
+                  fontWeight: 800,
+                  color: colors.text,
+                  margin: '0 0 6px'
+                }}>
+                  {item.title}
+                </h4>
+
+                <p style={{
+                  color: colors.muted,
+                  fontSize: '0.8rem',
+                  lineHeight: 1.65,
+                  margin: 0
+                }}>
+                  {item.desc}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ACADEMIC TRANSPARENCY */}
+      <section style={{
+        background: '#edf2e9',
+        border: '1px solid #d6e2d4',
+        borderRadius: '15px',
+        padding: '21px',
+        marginBottom: '20px'
+      }}>
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '10px',
+          marginBottom: '11px'
+        }}>
+          <ShieldCheck size={21} color={colors.greenDark} />
+          <h3 style={{
+            color: colors.greenDark,
+            fontWeight: 850,
+            fontSize: '1rem',
+            margin: 0
+          }}>
+            Academic Transparency & Methodology
+          </h3>
+        </div>
+
+        <p style={{
+          color: '#526b58',
+          fontSize: '0.82rem',
+          lineHeight: 1.8,
+          margin: 0
+        }}>
+          RankPulse combines automated Python-based SEO checks with
+          Gemini AI analysis. The current analyzer evaluates five
+          on-page SEO factors and calculates an internal SEO health
+          score. Gemini AI receives audit results and extracted
+          webpage text to generate contextual insights and
+          recommendations. The platform does not currently provide
+          live Google rankings, backlink metrics or search-volume data.
+          Its SEO score is a custom project metric, not an official
+          Google ranking score.
+        </p>
+      </section>
+
+      {/* FOOTER */}
+      <div style={{
+        textAlign: 'center',
+        padding: '20px 10px 5px'
+      }}>
+        <div style={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          gap: '8px',
+          marginBottom: '7px'
+        }}>
+          <img
+            src="/rankpulse-icon.png"
+            alt=""
+            style={{
+              width: '24px',
+              height: '24px',
+              objectFit: 'contain'
+            }}
+          />
+          <span style={{
+            fontSize: '0.96rem',
+            fontWeight: 850,
+            color: colors.text
+          }}>
+            RankPulse
+          </span>
+        </div>
+
+        <p style={{
+          fontSize: '0.76rem',
+          color: colors.muted,
+          margin: 0
+        }}>
+          Analyze. Optimize. Rank. — by Veyor Labs
+        </p>
       </div>
+
     </div>
   );
 }

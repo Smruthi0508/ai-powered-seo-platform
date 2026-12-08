@@ -1,3 +1,4 @@
+
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
@@ -23,6 +24,35 @@ export async function checkBackendStatus() {
       error: error.message
     };
   }
+}
+
+// Convert AI priority into frontend severity
+function normalizeSeverity(priority) {
+  const value = String(priority || '').toLowerCase();
+
+  if (value === 'high') return 'high';
+  if (value === 'medium') return 'medium';
+  if (value === 'low') return 'low';
+
+  return 'medium';
+}
+
+// Convert Gemini recommendations into the existing frontend format
+function adaptAIRecommendations(aiAnalysis) {
+  const recommendations = aiAnalysis?.recommendations || [];
+
+  return recommendations.map((recommendation, index) => ({
+    id: `ai-rec-${index + 1}`,
+    title: recommendation.issue || 'SEO Improvement',
+    severity: normalizeSeverity(recommendation.priority),
+    category: 'AI-Powered SEO',
+    impact: 'AI-generated recommendation to improve on-page SEO.',
+    problem: recommendation.issue || 'Potential SEO improvement identified.',
+    solution:
+      recommendation.recommendation ||
+      'Review this issue and apply the suggested improvement.',
+    codeSnippet: ''
+  }));
 }
 
 // Convert backend response into the existing RankPulse format
@@ -96,6 +126,7 @@ function adaptBackendResponse(data) {
   const notApplicableChecks = normalizedChecks.filter(
     (item) => item.status === 'not_applicable'
   ).length;
+
   const failedChecks = normalizedChecks.filter(
     (item) => item.status === 'failed'
   ).length;
@@ -104,41 +135,61 @@ function adaptBackendResponse(data) {
     (item) => item.status === 'warning'
   ).length;
 
-  
-const recommendations = (data.recommendations || []).map(
-  (recommendation, index) => {
-    const isTitleLengthIssue = recommendation.toLowerCase().includes('title length');
+  // Rule-based recommendations
+  const ruleBasedRecommendations = (data.recommendations || []).map(
+    (recommendation, index) => {
+      const isTitleLengthIssue = recommendation
+        .toLowerCase()
+        .includes('title length');
 
-    return {
-      id: `backend-rec-${index + 1}`,
-      title: recommendation,
-      severity: isTitleLengthIssue ? 'low' : 'medium',
-      category: 'SEO Improvement',
-      impact: isTitleLengthIssue
-        ? 'Helps improve page title clarity and display.'
-        : 'Improves on-page SEO quality.',
-      problem: isTitleLengthIssue
-        ? 'The page title is outside the suggested 30–60 character range.'
-        : recommendation,
-      solution: isTitleLengthIssue
-        ? 'Consider expanding the title with relevant descriptive keywords while keeping it concise.'
-        : recommendation,
-      codeSnippet: ''
-    };
-  }
-);
+      return {
+        id: `backend-rec-${index + 1}`,
+        title: recommendation,
+        severity: isTitleLengthIssue ? 'low' : 'medium',
+        category: 'SEO Improvement',
+        impact: isTitleLengthIssue
+          ? 'Helps improve page title clarity and display.'
+          : 'Improves on-page SEO quality.',
+        problem: recommendation,
+        solution: isTitleLengthIssue
+          ? 'Consider expanding the title with relevant descriptive keywords while keeping it concise.'
+          : recommendation,
+        codeSnippet: '',
+        source: 'rule-based'
+      };
+    }
+  );
 
+  // Gemini AI response
+  const aiInsights = data.ai_insights || {};
+  const aiAnalysis = aiInsights.ai_analysis || {};
+
+  const aiRecommendations = adaptAIRecommendations(aiAnalysis).map(
+    (recommendation) => ({
+      ...recommendation,
+      source: 'gemini-ai'
+    })
+  );
+
+  // Prefer AI recommendations when available.
+  // Retain rule-based recommendations as a fallback.
+  const recommendations =
+    aiInsights.success && aiRecommendations.length > 0
+      ? aiRecommendations
+      : ruleBasedRecommendations;
 
   return {
     id: `live-${Date.now()}`,
     url: data.url,
     domain: new URL(data.url).hostname,
     overallScore: data.seo_score,
+
     grade:
       data.seo_score >= 90 ? 'A' :
       data.seo_score >= 80 ? 'B' :
       data.seo_score >= 70 ? 'C' :
       data.seo_score >= 60 ? 'D' : 'F',
+
     status: 'Completed',
     auditedAt: new Date().toLocaleString(),
 
@@ -203,6 +254,17 @@ const recommendations = (data.recommendations || []).map(
       sampleExternal: []
     },
 
+    // Gemini AI insights
+    aiInsights: {
+      success: Boolean(aiInsights.success),
+      model: aiInsights.model || null,
+      websiteTopic: aiAnalysis.website_topic || '',
+      searchIntent: aiAnalysis.search_intent || '',
+      optimizedTitle: aiAnalysis.optimized_title || '',
+      optimizedDescription: aiAnalysis.optimized_description || '',
+      recommendations: aiRecommendations
+    },
+
     crawlDetails: null,
     checks: normalizedChecks,
     recommendations
@@ -234,7 +296,7 @@ export async function analyzeWebsite(url, onProgress = null) {
   }
 
   if (onProgress) {
-    onProgress('Processing real SEO analysis results...', 85);
+    onProgress('Processing SEO audit and Gemini AI insights...', 85);
   }
 
   const result = adaptBackendResponse(data);
@@ -247,7 +309,6 @@ export async function analyzeWebsite(url, onProgress = null) {
 }
 
 // Backend does not currently provide analysis history.
-// Return an empty list rather than presenting mock records as real.
 export async function getRecentAnalyses() {
   return [];
 }
