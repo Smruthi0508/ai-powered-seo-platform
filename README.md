@@ -1,147 +1,187 @@
-# RankPulse – AI-Powered SEO Optimization Platform
+# 🌿 RankPulse
 
-**By Veyor Labs**
+### AI-Powered SEO Analysis & Optimization Platform
 
-**Analyze. Optimize. Rank.**
+\<p align="center">
+&#x20; \<strong>Analyze. Optimize. Rank.\</strong>
+\</p>
 
-RankPulse is a web-based SEO analysis platform designed to help users identify common on-page SEO issues through an interactive dashboard and automated website analysis.
+\<p align="center">
+&#x20; An intelligent SEO analysis platform combining automated website auditing with Google Gemini AI to turn technical SEO findings into actionable optimization strategies.
+\</p>
 
-The platform fetches website HTML, evaluates important SEO elements using a rule-based analysis engine, calculates an SEO score, and provides actionable recommendations for improvement.
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Platform-AI%20Powered-527C68?style=for-the-badge](https://img.shields.io/badge/Platform-AI%20Powered-527C68?style=for-the-badge)" alt="AI Powered">
+&#x20; \<img src="[https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" alt="React">
+&#x20; \<img src="[https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" alt="FastAPI">
+&#x20; \<img src="[https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?style=for-the-badge](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?style=for-the-badge)" alt="Google Gemini">
+\</p>
 
-## 🚀 Project Overview
+---
 
-Search Engine Optimization (SEO) plays an important role in improving a website's visibility and search engine performance. Identifying SEO issues manually can be time-consuming.
+## ✨ About RankPulse
 
-RankPulse aims to simplify this process by providing a centralized platform that analyzes website content and presents SEO findings in an easy-to-understand dashboard.
+**RankPulse by Veyor Labs** is an AI-powered website SEO analysis and optimization platform designed to make search engine optimization more accessible, understandable, and actionable.
 
-The current prototype uses a Python-based rule engine integrated with a React frontend through a FastAPI backend.
+The platform evaluates website on-page SEO factors, identifies optimization issues, calculates a custom SEO health score, and leverages Google's Gemini AI to generate contextual insights and practical recommendations.
 
-## ✨ Key Features
+Whether you're evaluating a website's SEO health or looking for ways to improve its on-page structure, RankPulse brings essential analysis and intelligent guidance together in one workspace.
 
-- **Website Analyzer:** Enter a website URL to perform an SEO analysis.
-- **SEO Dashboard:** View SEO scores, detected issues, and analysis summaries.
-- **SEO Audit Report:** View detailed results of individual SEO checks.
-- **Page Title Analysis:** Checks whether a page title exists and provides length recommendations.
-- **Meta Description Analysis:** Identifies missing meta descriptions and evaluates their length.
-- **H1 Heading Analysis:** Checks for the presence of H1 headings and identifies multiple H1 headings.
-- **Image Alt Text Analysis:** Identifies images with missing alt attributes.
-- **Link Analysis:** Counts internal and external links and identifies links without href attributes.
-- **SEO Score:** Calculates an overall score out of 100 based on five SEO checks.
-- **Optimization Recommendations:** Provides suggestions based on detected issues.
-- **Analysis History:** Displays recent analyses during the current application session.
+---
 
-## 🔍 SEO Analysis Checks
+## 🚀 Platform Highlights
 
-The current version evaluates five important on-page SEO factors.
+| Feature                  | Description                                                        |
+| :----------------------- | :----------------------------------------------------------------- |
+| 🔍 Website Analyzer      | Analyze publicly accessible websites through their URLs.           |
+| 📊 SEO Health Score      | Get a custom SEO score out of 100 with a corresponding grade.      |
+| 📋 Audit Reports         | Review detailed SEO checks, warnings, and failed checks.           |
+| 🧠 Gemini AI Insights    | Generate contextual website analysis and optimization suggestions. |
+| ✍️ Metadata Optimization | Receive improved page title and meta description suggestions.      |
+| 💡 Smart Recommendations | Explore five AI-generated, prioritized recommendations.            |
+| 📈 Dashboard             | View audit summaries and recent analysis information.              |
+| ✅ Progress Tracking      | Track recommendations marked as resolved.                          |
 
-| SEO Check | Analysis |
-|---|---|
-| Page Title | Checks title presence and recommends a length of approximately 30–60 characters. |
-| Meta Description | Checks description presence and recommends approximately 120–160 characters. |
-| H1 Headings | Checks whether H1 headings exist and identifies multiple H1 headings. |
-| Image Alt Text | Checks images for the presence of alt attributes. |
-| Hyperlinks | Counts internal and external links and identifies missing href attributes. |
+---
 
-### SEO Score Calculation
+## 🖥️ Inside RankPulse
 
-Each SEO check contributes a maximum of 20 points.
+The platform is organized into five primary workspaces:
 
-**Maximum SEO Score: 100 points**
+### 01 — Dashboard
 
-The final score is calculated using the points awarded across the five checks.
+A centralized overview of website SEO health, audit statistics, and recent website analyses.
 
-When a page contains no images or links, the corresponding check is marked as Not Applicable and receives full points in the current scoring implementation.
+### 02 — Website Analyzer
 
-## 🛠️ Technology Stack
+Submit a website URL and initiate an automated SEO evaluation.
 
-### Frontend
-- React.js
-- JavaScript
-- HTML5
-- CSS3
-- Vite
-- Lucide React
+### 03 — SEO Audit Report
 
-### Backend
-- Python
-- FastAPI
-- Requests
-- BeautifulSoup4
-- Uvicorn
+Explore SEO scores, page metadata, heading structure, image accessibility, and hyperlink analysis.
 
-### Development Tools
-- Visual Studio Code
-- Git
-- GitHub
-- Antigravity
+### 04 — AI Recommendations
+
+Review Gemini-powered insights, optimized metadata, and prioritized improvement suggestions.
+
+### 05 — About Project
+
+Explore the platform's architecture, technology stack, objectives, and development roadmap.
+
+---
+
+## 🔬 SEO Analysis Engine
+
+RankPulse currently evaluates five essential on-page SEO factors:
+
+| SEO Factor       | What It Evaluates                        |
+| :--------------- | :--------------------------------------- |
+| Page Title       | Title presence and length.               |
+| Meta Description | Availability of a page meta description. |
+| H1 Heading       | Presence of the primary page heading.    |
+| Image Alt Text   | Images with missing alternative text.    |
+| Hyperlinks       | Detected internal and external links.    |
+
+The analysis engine combines these checks into a custom SEO health score.
+
+> **Important:** RankPulse's SEO health score is an internal evaluation based on implemented rules. It is not an official Google ranking score.
+
+---
+
+## 🧠 AI-Powered Intelligence
+
+RankPulse integrates Google's Gemini API to transform audit findings into meaningful SEO guidance.
+
+**AI capabilities include:**
+
+- Website topic identification.
+- Search intent analysis.
+- SEO title optimization.
+- Meta description generation.
+- Five prioritized SEO recommendations.
+- Contextual suggestions based on extracted website content and audit findings.
+
+**AI Model:** `gemini-3.5-flash-lite`
+
+The AI service works alongside the Python SEO engine, combining rule-based analysis with generative AI insights.
+
+---
 
 ## 🏗️ System Architecture
 
-The application follows a frontend-backend architecture.
-
-1. The user enters a website URL in the React frontend.
-2. The frontend sends an HTTP request to the FastAPI backend.
-3. The backend validates the URL and retrieves the website HTML.
-4. BeautifulSoup parses the HTML content.
-5. The rule-based SEO engine evaluates the five SEO factors.
-6. The backend calculates the SEO score and generates recommendations.
-7. The API returns the analysis results in JSON format.
-8. The React frontend displays the results through the dashboard, audit report, and recommendations pages.
-
-### Application Workflow
+\<p align="center">
+&#x20; \<strong>How RankPulse Works\</strong>
+\</p>
 
 ```text
-          USER
-            |
-            v
-     REACT FRONTEND
-            |
-            v
-       FASTAPI API
-            |
-            v
-     URL VALIDATION
-            |
-            v
-    WEBSITE HTML FETCH
-            |
-            v
-   BEAUTIFULSOUP PARSING
-            |
-            v
-    SEO RULE ENGINE
-            |
-            v
-   SEO SCORE & RESULTS
-            |
-            v
-      JSON RESPONSE
-            |
-            v
-    REACT DASHBOARD
-            |
-            v
-    SEO REPORT &
-   RECOMMENDATIONS
+                  USER
+                   |
+                   v
+            REACT FRONTEND
+              (Vite UI)
+                   |
+                   v
+             FASTAPI BACKEND
+                   |
+          +--------+--------+
+          |                 |
+          v                 v
+      SEO ENGINE       CONTENT EXTRACTION
+       (Python)        (BeautifulSoup)
+          |                 |
+          +--------+--------+
+                   |
+                   v
+              AUDIT RESULTS
+                   |
+                   v
+              GOOGLE GEMINI
+                   |
+                   v
+             AI INSIGHTS &
+            RECOMMENDATIONS
+                   |
+                   v
+            RANKPULSE DASHBOARD
 ```
 
-## 📂 Project Structure
+---
+
+## 🛠️ Technology Stack
+
+\<p align="center">
+&#x20; \<img src="[https://skillicons.dev/icons?i=react,vite,python,fastapi,css,git,github](https://skillicons.dev/icons?i=react,vite,python,fastapi,css,git,github)" alt="Technology Stack">
+\</p>
+
+| Category                  | Technology        |
+| :------------------------ | :---------------- |
+| Frontend                  | React.js          |
+| Build Tool                | Vite              |
+| Styling                   | CSS               |
+| Icons                     | Lucide React      |
+| Backend                   | Python            |
+| API Framework             | FastAPI           |
+| Web Extraction            | BeautifulSoup4    |
+| HTTP Requests             | Requests          |
+| AI Integration            | Google Gemini API |
+| Environment Configuration | Python dotenv     |
+| Version Control           | Git & GitHub      |
+
+---
+
+## 📁 Project Structure
 
 ```text
-ai-powered-seo-platform/
+seo-platform/
+│
+├── backend/
 │
 ├── src/
 │   ├── components/
-│   │   ├── audit/
 │   │   ├── common/
 │   │   └── layout/
 │   │
 │   ├── context/
-│   │   └── AuditContext.jsx
-│   │
-│   ├── data/
-│   │   └── mockData.js
-│   │
 │   ├── pages/
 │   │   ├── Dashboard.jsx
 │   │   ├── WebsiteAnalyzer.jsx
@@ -152,193 +192,158 @@ ai-powered-seo-platform/
 │   ├── services/
 │   │   └── api.js
 │   │
-│   ├── App.jsx
-│   ├── main.jsx
 │   └── index.css
 │
+├── ai_service.py
 ├── main.py
 ├── seo_analyzer.py
 ├── requirements.txt
-├── sample_response.json
-├── index.html
 ├── package.json
-├── vite.config.js
+├── .env
 ├── .gitignore
 └── README.md
 ```
 
-## ⚙️ Installation and Setup
+---
+
+## ⚙️ Installation & Setup
 
 ### Prerequisites
 
-Install the following before running the project:
-
-- Python 3.10 or later
+- Python 3.10+
 - Node.js and npm
 - Git
-- Visual Studio Code (recommended)
+- Google Gemini API key
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Smruthi0508/ai-powered-seo-platform.git
-
 cd ai-powered-seo-platform
 ```
 
-### 2. Backend Setup
-
-Create a Python virtual environment:
+### 2. Install backend dependencies
 
 ```bash
-python -m venv .venv
+python -m venv venv
 ```
 
-Activate the environment using Git Bash:
+Activate the environment on Windows:
 
 ```bash
-source .venv/Scripts/activate
+venv\Scripts\activate
 ```
 
-Install backend dependencies:
+Install the required packages:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Start the FastAPI server:
+### 3. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Replace the placeholder with your own Gemini API key.
+
+**Security:** Never commit your actual `.env` file or expose your API key publicly.
+
+### 4. Run the backend
+
+From the directory containing `main.py`:
 
 ```bash
 python -m uvicorn main:app --reload
 ```
 
-Backend URL:
+Backend:
 
 `http://127.0.0.1:8000`
 
-FastAPI documentation:
+Interactive API documentation:
 
 `http://127.0.0.1:8000/docs`
 
-### 3. Frontend Setup
+### 5. Run the frontend
 
-Open a second terminal in the project directory.
-
-Install dependencies:
+Open a second terminal in the project root:
 
 ```bash
 npm install
-```
-
-Start the React development server:
-
-```bash
 npm run dev
 ```
 
-Frontend URL:
+Frontend:
 
 `http://localhost:5173`
-
-### 4. Run the Application
-
-Ensure both frontend and backend servers are running.
-
-Open the frontend URL in your browser:
-
-`http://localhost:5173`
-
-Enter a website URL and start an SEO analysis.
-
-## 🔗 API Endpoints
-
-The backend provides the following endpoints:
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Checks whether the backend is running. |
-| GET | `/api/v1/health` | Backend health check. |
-| POST | `/api/analyze` | Performs website SEO analysis. |
-
-### Example API Request
-
-**Endpoint:**
-
-`POST /api/analyze`
-
-**Request Body:**
-
-```json
-{
-  "url": "https://example.com/"
-}
-```
-
-The API returns:
-- Website URL
-- Overall SEO score
-- Individual SEO check results
-- Points awarded for each check
-- SEO recommendations
-
-## 🔒 Security and Validation
-
-The backend includes basic safeguards:
-
-- Allows only HTTP and HTTPS URLs.
-- Rejects URLs containing embedded credentials.
-- Validates public IP addresses.
-- Restricts redirects.
-- Limits downloaded response size to 2 MB.
-- Uses request timeouts.
-- Accepts HTML webpage responses for analysis.
-
-## ⚠️ Current Implementation Scope
-
-The current version is a functional prototype with a rule-based SEO analysis engine.
-
-The platform currently:
-- Analyzes fetched HTML content.
-- Evaluates five on-page SEO factors.
-- Generates rule-based recommendations.
-- Calculates a score out of 100.
-
-**Current limitations:**
-- It does not use a trained AI or machine learning model.
-- It does not perform actual Google search ranking analysis.
-- It does not verify whether hyperlinks return broken HTTP responses.
-- It does not fully render JavaScript-generated webpage content.
-- Analysis history is maintained in the frontend session and is not stored in a database.
-- It does not perform comprehensive website crawling.
-
-## 🔮 Future Enhancements
-
-- Integration of AI/ML-based SEO recommendations.
-- Advanced keyword analysis.
-- Google Search Console integration.
-- Search engine ranking analysis.
-- Broken-link verification.
-- Full website crawling.
-- Database integration for persistent analysis history.
-- Advanced competitor SEO analysis.
-- Additional technical SEO checks.
-
-## 👥 Team Veyor Labs
-
-| Team Member | Responsibility |
-|---|---|
-| Smruthi | Frontend Development |
-| Soujanya | SEO Analysis and Recommendations |
-| Sukanya | Backend Development |
-
-## 🎯 Project Objective
-
-The objective of RankPulse is to develop an accessible and user-friendly SEO analysis platform that simplifies the identification of common website optimization issues.
-
-By combining a React-based interface with a Python FastAPI backend, the project demonstrates how automated website analysis can help users understand and improve important on-page SEO factors.
 
 ---
 
-**RankPulse by Veyor Labs**
+## 🔗 API Reference
 
-*Analyze. Optimize. Rank.*
+| Method | Endpoint         | Description                    |
+| :----- | :--------------- | :----------------------------- |
+| GET    | `/`              | Backend root endpoint.         |
+| GET    | `/api/v1/health` | Backend health check.          |
+| POST   | `/api/analyze`   | Website SEO analysis endpoint. |
+
+Interactive documentation is available through FastAPI Swagger UI at `/docs`.
+
+---
+
+## 🔐 Security & Responsible Usage
+
+- API credentials are stored in environment variables.
+- Environment files are excluded from version control.
+- Website analysis is intended for publicly accessible URLs.
+- URL validation is implemented in the backend.
+- Audit results represent RankPulse's own analysis, not guaranteed search engine performance.
+
+---
+
+## 🗺️ Development Roadmap
+
+| Development Area                  | Status      |
+| :-------------------------------- | :---------- |
+| React dashboard and navigation    | Completed   |
+| Python SEO analysis engine        | Implemented |
+| FastAPI backend integration       | Implemented |
+| Gemini AI integration             | Implemented |
+| Audit report interface            | Implemented |
+| AI recommendation interface       | Implemented |
+| Advanced keyword research         | Planned     |
+| Google Search Console integration | Planned     |
+| Competitor analysis               | Planned     |
+| Backlink monitoring               | Planned     |
+| Advanced website crawling         | Planned     |
+
+---
+
+## 🔮 Future Scope
+
+RankPulse aims to evolve into a more comprehensive SEO intelligence platform through:
+
+- Advanced keyword research and analysis.
+- Competitor website benchmarking.
+- Google Search Console integration.
+- Backlink analysis and monitoring.
+- Website-wide technical SEO crawling.
+- Historical audit comparisons.
+- Advanced SEO performance analytics.
+- Automated optimization workflows.
+
+---
+
+## 🎯 Project Vision
+
+To bridge the gap between technical SEO analysis and practical optimization by combining automated evaluation with AI-powered intelligence.
+
+RankPulse aims to help website owners understand SEO issues, identify opportunities, and make more informed optimization decisions.
+
+---
+
+\<p align="center">   \<strong>RANKPULSE\</strong>   \<br>   \<em>by Veyor Labs\</em>   \<br>\<br>   \<strong>Analyze. Optimize. Rank.\</strong>   \<br>\<br>   Built with React, Python, FastAPI & Google Gemini AI. \</p>
