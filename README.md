@@ -202,3 +202,34 @@ seo-platform/
 │   │   └── layout/
 │   │
 │   ├──
+
+## 📸 Project Screenshots
+
+### 1. Dashboard
+![RankPulse Dashboard](docs/screenshots/01-dashboard.png)
+
+### 2. Website Analyzer
+![Website Analyzer](docs/screenshots/02-website-analyzer.png)
+
+### 3. SEO Audit Report
+![SEO Audit Report](docs/screenshots/03-seo-audit-report.png)
+
+### 4. AI Recommendations
+![AI Recommendations](docs/screenshots/04-ai-recommendations.png)
+
+### 5. About Project
+![About Project](docs/screenshots/05-about-project.png)
+
+---
+
+## 👥 Project Team
+
+| Name | Role |
+|---|---|
+| Smruthi Nagesh Hegde | Frontend Developer & AI Integration |
+| Soujanya V N | Project Research & Documentation |
+| Sukanya S Lamani | Backend Developer |
+
+**Project:** RankPulse – AI-Powered SEO Analysis & Optimization Platform
+
+**Organization:** Veyor Labs
