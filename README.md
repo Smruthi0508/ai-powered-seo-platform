@@ -209,7 +209,7 @@ seo-platform/
 ![RankPulse Dashboard](docs/screenshots/01-Dashboard.png)
 
 ### 2. Website Analyzer
-![Website Analyzer](docs/screenshots/02-website_Analyzer.png)
+![Website Analyzer](docs/screenshots/02-Website_Analyzer.png)
 
 ### 3. SEO Audit Report
 ![SEO Audit Report](docs/screenshots/03-SEO_AuditReport.png)
@@ -219,7 +219,6 @@ seo-platform/
 
 ### 5. About Project
 ![About Project](docs/screenshots/05-About_Project.png)
-
 ---
 
 ## 👥 Project Team
