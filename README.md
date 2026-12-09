@@ -134,35 +134,35 @@ AI-generated recommendations provide suggestions based on the information availa
 The following diagram illustrates the RankPulse analysis workflow:
 
 ```text
-                    USER
-                     |
-                     v
-              REACT FRONTEND
-                (Vite UI)
-                     |
-                     v
-               FASTAPI BACKEND
-                     |
-           +---------+---------+
-           |                   |
-           v                   v
-       SEO ENGINE         CONTENT EXTRACTION
-        (Python)           (BeautifulSoup)
-           |                   |
-           +---------+---------+
-                     |
-                     v
-               AUDIT RESULTS
-                     |
-                     v
-                GOOGLE GEMINI
-                     |
-                     v
-             AI INSIGHTS AND
-             RECOMMENDATIONS
-                     |
-                     v
-             RANKPULSE DASHBOARD
+                   USER
+                    |
+                    v
+             REACT FRONTEND
+               (Vite UI)
+                    |
+                    v
+              FASTAPI BACKEND
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+      SEO ENGINE         CONTENT EXTRACTION
+       (Python)           (BeautifulSoup)
+          |                   |
+          +---------+---------+
+                    |
+                    v
+              AUDIT RESULTS
+                    |
+                    v
+               GOOGLE GEMINI
+                    |
+                    v
+            AI INSIGHTS AND
+            RECOMMENDATIONS
+                    |
+                    v
+            RANKPULSE DASHBOARD
 ```
 
 ---
@@ -190,41 +190,208 @@ The following diagram illustrates the RankPulse analysis workflow:
 ```text
 seo-platform/
 │
-├── backend/
-│   ├── main.py
-│   ├── seo_analyzer.py
-│   ├── ai_service.py
-│   └── requirements.txt
+├── docs/
+│   └── screenshots/
+│       ├── 01-Dashboard.png
+│       ├── 02-Website_Analyzer.png
+│       ├── 03-SEO_AuditReport.png
+│       ├── 04-AI_Recommendation.png
+│       └── 05-About_Project.png
+│
+├── public/
 │
 ├── src/
 │   ├── components/
 │   │   ├── common/
 │   │   └── layout/
 │   │
-│   ├──
+│   ├── services/
+│   └── ...
+│
+├── main.py
+├── seo_analyzer.py
+├── ai_service.py
+├── requirements.txt
+│
+├── package.json
+├── vite.config.js
+├── index.html
+├── .gitignore
+└── README.md
+```
+
+---
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or later.
+- Node.js and npm.
+- Google Gemini API key.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Smruthi0508/ai-powered-seo-platform.git
+
+cd ai-powered-seo-platform
+```
+
+### 2. Backend Setup
+
+Create and activate a Python virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install the backend dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a `.env` file in the project root and configure your Gemini API key:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Keep your `.env` file private and never commit API keys to GitHub.
+
+Start the FastAPI backend:
+
+```bash
+uvicorn main:app --reload
+```
+
+Backend URL:
+
+`http://127.0.0.1:8000`
+
+API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 3. Frontend Setup
+
+Open a new terminal in the project directory.
+
+Install frontend dependencies:
+
+```bash
+npm install
+```
+
+Start the React development server:
+
+```bash
+npm run dev
+```
+
+Frontend URL:
+
+`http://localhost:5173`
+
+---
+
+## 🔗 API Endpoints
+
+RankPulse provides REST API endpoints through FastAPI.
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| GET | `/` | API home endpoint. |
+| GET | `/api/v1/health` | Backend health check. |
+| POST | `/api/analyze` | Analyze a website URL and generate SEO insights. |
+
+Interactive API documentation is available through Swagger UI at `/docs`.
+
+---
+
+## 🌐 Live Deployment
+
+| Component | Platform | URL |
+| :--- | :--- | :--- |
+| Frontend | Vercel | https://rankpulse-pi.vercel.app/ |
+| Backend | Render | https://rankpulse-api-1soh.onrender.com/ |
+| API Documentation | FastAPI Swagger | https://rankpulse-api-1soh.onrender.com/docs |
+
+**Note:** The backend is hosted on a free Render instance, which may take a little time to respond after periods of inactivity.
+
+---
+
+## 🔐 Security and Responsible Usage
+
+- Gemini API credentials are managed through environment variables.
+- API keys should never be exposed in frontend code or public repositories.
+- RankPulse is intended for analyzing publicly accessible websites.
+- Website analysis results depend on the content and accessibility of the target website.
+- AI-generated suggestions should be reviewed before applying changes to a website.
+
+---
+
+## ⚠️ Current Limitations
+
+- RankPulse calculates its own SEO health score; it does not provide an official Google ranking score.
+- It does not currently retrieve live Google search rankings or keyword search-volume data.
+- It does not perform a comprehensive website crawl or backlink analysis.
+- Link analysis identifies and classifies hyperlinks but does not verify every destination's availability.
+- AI recommendations are suggestions and are not independently verified fixes.
+- Marking a recommendation as resolved tracks progress but does not modify the target website or verify the actual fix.
+- Audit history and recommendation progress are stored in browser local storage, not in a cloud database or user account.
+- User login and authentication are not currently implemented.
+
+---
+
+## 🔮 Future Enhancements
+
+- User authentication and personalized dashboards.
+- Cloud-based audit history and data synchronization.
+- Advanced keyword research and tracking.
+- Google Search Console integration.
+- Backlink analysis.
+- Comprehensive multi-page website crawling.
+- Automated SEO monitoring and scheduled reports.
+- PDF export for SEO audit reports.
+
+---
 
 ## 📸 Project Screenshots
 
 ### 1. Dashboard
+
 ![RankPulse Dashboard](docs/screenshots/01-Dashboard.png)
 
 ### 2. Website Analyzer
+
 ![Website Analyzer](docs/screenshots/02-Website_Analyzer.png)
 
 ### 3. SEO Audit Report
+
 ![SEO Audit Report](docs/screenshots/03-SEO_AuditReport.png)
 
 ### 4. AI Recommendations
+
 ![AI Recommendations](docs/screenshots/04-AI_Recommendation.png)
 
 ### 5. About Project
+
 ![About Project](docs/screenshots/05-About_Project.png)
+
 ---
 
 ## 👥 Project Team
 
 | Name | Role |
-|---|---|
+| :--- | :--- |
 | Smruthi Nagesh Hegde | Frontend Developer & AI Integration |
 | Soujanya V N | Project Research & Documentation |
 | Sukanya S Lamani | Backend Developer |
@@ -232,3 +399,11 @@ seo-platform/
 **Project:** RankPulse – AI-Powered SEO Analysis & Optimization Platform
 
 **Organization:** Veyor Labs
+
+---
+
+<p align="center">
+  <strong>RankPulse by Veyor Labs</strong>
+  <br>
+  Analyze. Optimize. Rank.
+</p>
