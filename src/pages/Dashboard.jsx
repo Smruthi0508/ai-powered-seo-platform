@@ -16,7 +16,12 @@ import {
   FileText,
   Image,
   Link2,
-  Heading1
+  Heading1,
+  ShieldCheck,
+  Smartphone,
+  Bot,
+  Network,
+  Link
 } from 'lucide-react';
 
 import { useAudit } from '../context/AuditContext';
@@ -61,21 +66,28 @@ export default function Dashboard() {
 
   const passedCount = activeAudit?.passedChecks || 0;
   const failedCount = activeAudit?.failedChecks || 0;
-  const totalChecks = activeAudit?.totalChecks || 5;
+  const totalChecks = activeAudit?.totalChecks ?? 10;
   const totalIssues = activeAudit?.totalIssues || 0;
 
-  const passedPct =
-    Math.round((passedCount / totalChecks) * 100) || 0;
+  const passedPct = totalChecks > 0
+    ? Math.round((passedCount / totalChecks) * 100)
+    : 0;
 
-  const failedPct =
-    Math.round((failedCount / totalChecks) * 100) || 0;
+  const failedPct = totalChecks > 0
+    ? Math.round((failedCount / totalChecks) * 100)
+    : 0;
 
   const heroChecks = [
-    { label: 'Page title', icon: FileText },
-    { label: 'Meta description', icon: FileText },
-    { label: 'H1 heading', icon: Heading1 },
-    { label: 'Image alt attributes', icon: Image },
-    { label: 'Internal & external links', icon: Link2 }
+    { label: 'Page Title', icon: FileText },
+    { label: 'Meta Description', icon: FileText },
+    { label: 'H1 Heading', icon: Heading1 },
+    { label: 'Image Alt Text', icon: Image },
+    { label: 'Internal & External Links', icon: Link2 },
+    { label: 'HTTPS Security', icon: ShieldCheck },
+    { label: 'Canonical URL', icon: Link },
+    { label: 'Mobile Viewport', icon: Smartphone },
+    { label: 'Robots Directives', icon: Bot },
+    { label: 'XML Sitemap', icon: Network }
   ];
 
   return (
@@ -153,8 +165,9 @@ export default function Dashboard() {
               Analyze. Optimize. Rank.
             </strong>
             {' '}Use Python-based SEO auditing and Gemini AI
-            to identify on-page issues, understand website content,
-            and receive prioritized recommendations.
+            to identify on-page and technical SEO issues,
+            understand website content, and receive prioritized
+            recommendations.
           </p>
 
           <form onSubmit={handleSubmit}>
@@ -226,7 +239,7 @@ export default function Dashboard() {
 
         <div
           style={{
-            flex: '0 1 235px',
+            flex: '0 1 250px',
             minWidth: '210px',
             padding: '19px',
             borderRadius: '15px',
@@ -259,7 +272,7 @@ export default function Dashboard() {
               marginBottom: '2px'
             }}
           >
-            05
+            10
           </div>
 
           <div
@@ -269,17 +282,17 @@ export default function Dashboard() {
               marginBottom: '16px'
             }}
           >
-            Automated on-page SEO checks
+            Automated on-page and technical SEO checks
           </div>
 
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: '12px'
+              gap: '8px'
             }}
           >
-            {heroChecks.map((item) => {
+            {heroChecks.map((item, index) => {
               const Icon = item.icon;
 
               return (
@@ -680,8 +693,9 @@ export default function Dashboard() {
           >
             <Sparkles size={15} color="#527c68" />
             <span>
-              SEO findings are evaluated using five automated on-page checks.
-              Gemini AI provides additional insights and recommendations.
+              SEO findings are evaluated using 10 automated checks
+              across on-page and technical SEO. Gemini AI provides
+              additional website insights and prioritized recommendations.
             </span>
           </div>
         </div>

@@ -15,7 +15,6 @@ import {
   Database,
   Target,
   Rocket,
-  ArrowRight,
   Terminal,
   Search,
   FileText,
@@ -24,7 +23,6 @@ import {
   Gauge,
   Zap,
   Building2,
-  Clock,
   Lock,
   Activity,
   Lightbulb
@@ -42,7 +40,8 @@ export default function About() {
     border: '#e1dfd3',
     soft: '#eaf0e7',
     blue: '#547d91',
-    blueSoft: '#edf3f5'
+    blueSoft: '#edf3f5',
+    greenDark: '#365d49'
   };
 
   const techStack = [
@@ -58,11 +57,16 @@ export default function About() {
   ];
 
   const seoChecks = [
-    { title: 'Page Title', desc: 'Checks title availability and length.', icon: FileText },
-    { title: 'Meta Description', desc: 'Checks whether a description is present.', icon: FileText },
-    { title: 'H1 Heading', desc: 'Evaluates the main page heading.', icon: Target },
-    { title: 'Image Alt Text', desc: 'Checks image alternative text attributes.', icon: Image },
-    { title: 'Link Analysis', desc: 'Identifies internal and external links.', icon: Link2 }
+    { title: 'Page Title', desc: 'Checks title availability and evaluates its length.', icon: FileText },
+    { title: 'Meta Description', desc: 'Checks description availability and evaluates its length.', icon: FileText },
+    { title: 'H1 Heading', desc: 'Evaluates the presence and number of primary headings.', icon: Target },
+    { title: 'Image Alt Text', desc: 'Checks image alternative text coverage.', icon: Image },
+    { title: 'Link Analysis', desc: 'Identifies internal and external links.', icon: Link2 },
+    { title: 'HTTPS Security', desc: 'Checks whether the website uses secure HTTPS.', icon: Lock },
+    { title: 'Canonical URL', desc: 'Checks canonical URL presence and validity.', icon: Globe2 },
+    { title: 'Mobile Viewport', desc: 'Checks for a mobile viewport meta tag.', icon: Activity },
+    { title: 'Robots Directives', desc: 'Checks page metadata and response headers for noindex directives.', icon: ShieldCheck },
+    { title: 'XML Sitemap', desc: 'Checks for an accessible and valid XML sitemap.', icon: Search }
   ];
 
   const workflow = [
@@ -87,13 +91,13 @@ export default function About() {
     {
       number: '04',
       title: 'Gemini AI Analysis',
-      desc: 'Gemini generates contextual insights and SEO recommendations.',
+      desc: 'Gemini generates website topic, search intent, metadata suggestions and prioritized recommendations.',
       icon: BrainCircuit
     },
     {
       number: '05',
       title: 'Results & Insights',
-      desc: 'RankPulse displays the SEO score, findings and improvement suggestions.',
+      desc: 'RankPulse displays the SEO score, audit findings and improvement suggestions.',
       icon: Gauge
     }
   ];
@@ -108,7 +112,7 @@ export default function About() {
     {
       phase: 'PHASE 02',
       title: 'Python SEO Engine & FastAPI',
-      desc: 'Implemented website fetching, HTML parsing, on-page SEO checks and REST API integration between the frontend and backend.',
+      desc: 'Implemented website fetching, HTML parsing, 10 automated SEO checks and REST API integration between the frontend and backend.',
       status: 'Completed'
     },
     {
@@ -120,7 +124,7 @@ export default function About() {
     {
       phase: 'PHASE 04',
       title: 'Advanced SEO Intelligence',
-      desc: 'Planned enhancements include expanded technical SEO checks, keyword research, backlink analysis, ranking data and deeper website crawling.',
+      desc: 'Planned enhancements include expanded technical SEO analysis, keyword research, backlink analysis, ranking data and deeper website crawling.',
       status: 'Future'
     }
   ];
@@ -322,9 +326,9 @@ export default function About() {
           }}>
             RankPulse is an AI-powered SEO optimization platform that
             combines Python-based website analysis with Google Gemini AI.
-            It evaluates key on-page SEO elements, calculates a custom
-            SEO health score and transforms audit findings into practical
-            recommendations.
+            It evaluates five core on-page and five technical SEO factors,
+            calculates a custom SEO health score and transforms audit
+            findings into practical recommendations.
           </p>
 
           <div style={{
@@ -367,6 +371,7 @@ export default function About() {
           { label: 'Backend', value: 'Python + FastAPI', icon: Server }
         ].map(item => {
           const Icon = item.icon;
+
           return (
             <div key={item.label} style={{
               background: colors.card,
@@ -428,7 +433,7 @@ export default function About() {
           {[
             {
               title: 'Automated SEO Analysis',
-              desc: 'Evaluate essential on-page SEO factors automatically.',
+              desc: 'Evaluate essential on-page and technical SEO factors automatically.',
               icon: Search
             },
             {
@@ -448,6 +453,7 @@ export default function About() {
             }
           ].map(item => {
             const Icon = item.icon;
+
             return (
               <div key={item.title} style={{
                 padding: '16px',
@@ -456,6 +462,7 @@ export default function About() {
                 border: `1px solid ${colors.border}`
               }}>
                 <Icon size={21} color={colors.green} style={{ marginBottom: '11px' }} />
+
                 <h4 style={{
                   fontSize: '0.89rem',
                   fontWeight: 800,
@@ -464,6 +471,7 @@ export default function About() {
                 }}>
                   {item.title}
                 </h4>
+
                 <p style={{
                   color: colors.muted,
                   fontSize: '0.79rem',
@@ -486,8 +494,38 @@ export default function About() {
         </h3>
 
         <p style={sectionDescription}>
-          The current Python analyzer evaluates five core on-page SEO factors.
+          The Python SEO engine evaluates 10 automated checks covering five
+          core on-page SEO factors and five technical SEO factors.
         </p>
+
+        <div style={{
+          display: 'flex',
+          gap: '8px',
+          flexWrap: 'wrap',
+          marginBottom: '15px'
+        }}>
+          <span style={{
+            padding: '7px 11px',
+            borderRadius: '7px',
+            background: colors.soft,
+            color: colors.greenDark,
+            fontSize: '0.73rem',
+            fontWeight: 800
+          }}>
+            5 ON-PAGE CHECKS
+          </span>
+
+          <span style={{
+            padding: '7px 11px',
+            borderRadius: '7px',
+            background: colors.blueSoft,
+            color: colors.blue,
+            fontSize: '0.73rem',
+            fontWeight: 800
+          }}>
+            5 TECHNICAL CHECKS
+          </span>
+        </div>
 
         <div style={{
           display: 'grid',
@@ -496,6 +534,7 @@ export default function About() {
         }}>
           {seoChecks.map((item, index) => {
             const Icon = item.icon;
+
             return (
               <div key={item.title} style={{
                 display: 'flex',
@@ -513,13 +552,13 @@ export default function About() {
                   display: 'grid',
                   placeItems: 'center',
                   borderRadius: '9px',
-                  background: colors.soft,
-                  color: colors.greenDark
+                  background: index < 5 ? colors.soft : colors.blueSoft,
+                  color: index < 5 ? colors.greenDark : colors.blue
                 }}>
                   <Icon size={18} />
                 </div>
 
-                <div>
+                <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{
                     fontWeight: 750,
                     fontSize: '0.84rem',
@@ -527,6 +566,7 @@ export default function About() {
                   }}>
                     {item.title}
                   </div>
+
                   <div style={{
                     fontSize: '0.73rem',
                     color: colors.muted,
@@ -535,12 +575,22 @@ export default function About() {
                   }}>
                     {item.desc}
                   </div>
+
+                  <div style={{
+                    fontSize: '0.62rem',
+                    fontWeight: 800,
+                    color: index < 5 ? colors.green : colors.blue,
+                    marginTop: '6px',
+                    letterSpacing: '0.4px'
+                  }}>
+                    {index < 5 ? 'ON-PAGE SEO' : 'TECHNICAL SEO'}
+                  </div>
                 </div>
 
                 <CheckCircle2
                   size={16}
                   color={colors.green}
-                  style={{ marginLeft: 'auto', flexShrink: 0 }}
+                  style={{ flexShrink: 0 }}
                 />
               </div>
             );
@@ -558,6 +608,7 @@ export default function About() {
           gap: '9px'
         }}>
           <ShieldCheck size={17} color={colors.greenDark} style={{ flexShrink: 0 }} />
+
           <p style={{
             color: colors.greenDark,
             fontSize: '0.77rem',
@@ -566,6 +617,8 @@ export default function About() {
           }}>
             These checks form the current audit scope. The SEO health score
             is an internal RankPulse metric and is not an official Google score.
+            Some checks may be marked not applicable when the relevant element
+            cannot be evaluated.
           </p>
         </div>
       </section>
@@ -588,6 +641,7 @@ export default function About() {
         }}>
           {techStack.map(tech => {
             const Icon = tech.icon;
+
             return (
               <div key={tech.name} style={{
                 display: 'flex',
@@ -619,6 +673,7 @@ export default function About() {
                   }}>
                     {tech.name}
                   </div>
+
                   <div style={{
                     fontSize: '0.73rem',
                     color: colors.muted,
@@ -654,8 +709,8 @@ export default function About() {
         </h3>
 
         <p style={sectionDescription}>
-          RankPulse uses a frontend-backend architecture with a separate
-          Python analysis engine and Gemini AI integration.
+          RankPulse uses a frontend-backend architecture with a Python
+          analysis engine and Gemini AI integration.
         </p>
 
         <div style={{
@@ -686,11 +741,12 @@ export default function About() {
             {
               title: 'Gemini AI',
               subtitle: 'Intelligence Layer',
-              detail: 'Insights and recommendations',
+              detail: 'Website insights and recommendations',
               icon: BrainCircuit
             }
-          ].map((item, index) => {
+          ].map(item => {
             const Icon = item.icon;
+
             return (
               <div key={item.title} style={{
                 border: `1px solid ${colors.border}`,
@@ -786,7 +842,11 @@ export default function About() {
                 }}>
                   {endpoint.method}
                 </span>
-                <strong style={{ color: colors.text }}>{endpoint.path}</strong>
+
+                <strong style={{ color: colors.text }}>
+                  {endpoint.path}
+                </strong>
+
                 <span style={{
                   color: colors.muted,
                   fontFamily: 'inherit',
@@ -907,7 +967,7 @@ export default function About() {
           flexDirection: 'column',
           gap: '12px'
         }}>
-          {milestones.map((item, index) => {
+          {milestones.map(item => {
             const completed = item.status === 'Completed';
 
             return (
@@ -984,6 +1044,7 @@ export default function About() {
           marginBottom: '11px'
         }}>
           <ShieldCheck size={21} color={colors.greenDark} />
+
           <h3 style={{
             color: colors.greenDark,
             fontWeight: 850,
@@ -1001,14 +1062,18 @@ export default function About() {
           margin: 0
         }}>
           RankPulse combines automated Python-based SEO checks with
-          Gemini AI analysis. The current analyzer evaluates five
-          on-page SEO factors and calculates an internal SEO health
-          score. Gemini AI receives audit results and extracted
-          webpage text to generate contextual insights and
-          recommendations. The platform does not currently provide
-          live Google rankings, backlink metrics or search-volume data.
-          Its SEO score is a custom project metric, not an official
-          Google ranking score.
+          Gemini AI analysis. The current analyzer evaluates 10 automated
+          checks covering page titles, meta descriptions, H1 headings,
+          image alt text, links, HTTPS security, canonical URLs,
+          mobile viewport configuration, robots directives and XML
+          sitemap availability. It calculates an internal SEO health
+          score based on applicable checks. Gemini AI receives audit
+          results and extracted webpage text to generate contextual
+          website insights, search intent analysis, optimized metadata
+          and prioritized recommendations. The platform does not
+          currently provide live Google rankings, backlink metrics
+          or search-volume data. Its SEO score is a custom project
+          metric, not an official Google ranking score.
         </p>
       </section>
 
@@ -1033,6 +1098,7 @@ export default function About() {
               objectFit: 'contain'
             }}
           />
+
           <span style={{
             fontSize: '0.96rem',
             fontWeight: 850,

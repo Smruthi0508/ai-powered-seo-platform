@@ -1,6 +1,8 @@
 
 import os
 import json
+import time
+
 from dotenv import load_dotenv
 from google import genai
 
@@ -10,23 +12,68 @@ load_dotenv()
 
 MODEL_NAME = "gemini-3.5-flash-lite"
 
+# Retry configuration
+MAX_RETRIES = 3
+RETRY_DELAYS = [2, 4, 8]
+
+RETRYABLE_STATUS_CODES = {
+    408, 429, 500, 502, 503, 504
+}
+
+
+def is_retryable_error(error):
+    """
+    Check whether a Gemini error is temporary
+    and worth retrying.
+    """
+
+    status_code = getattr(error, "code", None)
+
+    if status_code is None:
+        status_code = getattr(error, "status_code", None)
+
+    if status_code in RETRYABLE_STATUS_CODES:
+        return True
+
+    error_message = str(error).lower()
+
+    retryable_messages = [
+        "429",
+        "500",
+        "502",
+        "503",
+        "504",
+        "resource exhausted",
+        "service unavailable",
+        "internal server error",
+        "deadline exceeded",
+        "temporarily unavailable"
+    ]
+
+    return any(
+        message in error_message
+        for message in retryable_messages
+    )
+
 
 def generate_ai_recommendations(seo_result, page_content=""):
     """
     Generate evidence-based SEO recommendations using Gemini.
+    Includes automatic retries for temporary API failures.
     """
 
     api_key = os.getenv("GEMINI_API_KEY")
 
     if not api_key:
         raise RuntimeError(
-            "GEMINI_API_KEY is missing. Please configure it in the .env file."
+            "GEMINI_API_KEY is missing. "
+            "Please configure it in the .env file."
         )
 
     try:
         client = genai.Client(api_key=api_key)
 
-        # Limit the amount of webpage content sent to Gemini
+        # Limit webpage content sent to Gemini
         page_content = str(page_content or "")[:10000]
 
         prompt = f"""
@@ -98,22 +145,59 @@ Use exactly this structure:
 }}
 """
 
-        response = client.models.generate_content(
-            model=MODEL_NAME,
-            contents=prompt,
-            config={
-                "response_mime_type": "application/json"
-            }
-        )
+        # Generate content with automatic retries
+        response = None
 
-        result_text = response.text
+        for attempt in range(MAX_RETRIES):
+
+            try:
+                print(
+                    f"Gemini request attempt "
+                    f"{attempt + 1}/{MAX_RETRIES}"
+                )
+
+                response = client.models.generate_content(
+                    model=MODEL_NAME,
+                    contents=prompt,
+                    config={
+                        "response_mime_type": "application/json"
+                    }
+                )
+
+                break
+
+            except Exception as error:
+
+                if (
+                    is_retryable_error(error)
+                    and attempt < MAX_RETRIES - 1
+                ):
+                    delay = RETRY_DELAYS[attempt]
+
+                    print(
+                        f"Temporary Gemini API error: {error}"
+                    )
+
+                    print(
+                        f"Retrying in {delay} seconds..."
+                    )
+
+                    time.sleep(delay)
+
+                else:
+                    raise
+
+        # Read Gemini response
+        result_text = response.text if response else None
 
         if not result_text:
-            raise ValueError("Gemini returned an empty response.")
+            raise ValueError(
+                "Gemini returned an empty response."
+            )
 
         ai_result = json.loads(result_text)
 
-        # Validate the response structure
+        # Validate required fields
         required_fields = [
             "website_topic",
             "search_intent",
@@ -128,9 +212,13 @@ Use exactly this structure:
                     f"Gemini response is missing the field: {field}"
                 )
 
+        # Validate recommendations
         recommendations = ai_result["recommendations"]
 
-        if not isinstance(recommendations, list) or len(recommendations) != 5:
+        if (
+            not isinstance(recommendations, list)
+            or len(recommendations) != 5
+        ):
             raise ValueError(
                 "Gemini must return exactly five recommendations."
             )
@@ -138,23 +226,38 @@ Use exactly this structure:
         valid_priorities = ["High", "Medium", "Low"]
 
         for recommendation in recommendations:
-            if not isinstance(recommendation, dict):
-                raise ValueError("Invalid recommendation format.")
 
-            for field in ["issue", "recommendation", "priority"]:
-                if not isinstance(recommendation.get(field), str):
+            if not isinstance(recommendation, dict):
+                raise ValueError(
+                    "Invalid recommendation format."
+                )
+
+            for field in [
+                "issue",
+                "recommendation",
+                "priority"
+            ]:
+                if not isinstance(
+                    recommendation.get(field), str
+                ):
                     raise ValueError(
                         f"Invalid or missing recommendation field: {field}"
                     )
 
             if recommendation["priority"] not in valid_priorities:
-                raise ValueError("Gemini returned an invalid priority.")
+                raise ValueError(
+                    "Gemini returned an invalid priority."
+                )
 
+        # Validate text fields
         for field in required_fields[:4]:
+
             if not isinstance(ai_result[field], str):
                 raise ValueError(
                     f"Gemini returned an invalid value for {field}."
                 )
+
+        print("Gemini SEO recommendations generated successfully.")
 
         return {
             "success": True,
@@ -163,12 +266,17 @@ Use exactly this structure:
         }
 
     except (json.JSONDecodeError, ValueError) as error:
+
         raise ValueError(
             f"Gemini returned an invalid SEO analysis: {error}"
+        ) from error
+
+    except Exception as error:
+
+        print(
+            f"Gemini API Error: {type(error).__name__}: {error}"
         )
 
-    except Exception:
         raise RuntimeError(
-            "AI recommendation generation failed. "
-            "Please check the Gemini API connection and try again."
-        )
+            f"Gemini API Error: {type(error).__name__}: {error}"
+        ) from error
