@@ -206,19 +206,19 @@ seo-platform/
 ## 📸 Project Screenshots
 
 ### 1. Dashboard
-![RankPulse Dashboard](docs/screenshots/01-dashboard.png)
+![RankPulse Dashboard](docs/screenshots/01-Dashboard.png)
 
 ### 2. Website Analyzer
-![Website Analyzer](docs/screenshots/02-website-analyzer.png)
+![Website Analyzer](docs/screenshots/02-website_Analyzer.png)
 
 ### 3. SEO Audit Report
-![SEO Audit Report](docs/screenshots/03-seo-audit-report.png)
+![SEO Audit Report](docs/screenshots/03-SEO_AuditReport.png)
 
 ### 4. AI Recommendations
-![AI Recommendations](docs/screenshots/04-ai-recommendations.png)
+![AI Recommendations](docs/screenshots/04-AI_Recommendation.png)
 
 ### 5. About Project
-![About Project](docs/screenshots/05-about-project.png)
+![About Project](docs/screenshots/05-About_Project.png)
 
 ---
 
